@@ -34,3 +34,7 @@ Tholos runs on your own machine and relies on these protections:
 - the database, which holds API keys and the Telegram token, is readable only by your user.
 
 A way around any of these is a security problem. A model that makes a wrong change it was allowed to make is a bug, so please open a normal issue for that.
+
+## Suspicious comments
+
+If you see a comment that asks you to run a command, download a file, or visit a shortened link, do not follow it. Report it with **Report content** on the comment, or tell me through **Report a vulnerability**. Comments like that are removed automatically.
