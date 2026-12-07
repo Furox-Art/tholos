@@ -38,6 +38,10 @@
 
 Tholos is a free, open-source workspace where small AI assistants (agents) work on your own computer. Each assistant has a role, a model and a set of tools, and can run on a schedule. Together they fill shared tables and notes, hand tasks to each other and ask you first when a rule says so. It works with Ollama, llama.cpp and any OpenAI-compatible server, and its own model, Tholos-2B, is a 1.6 GB file that runs on a CPU. The app, the model weights, the 160-task benchmark and the training code are all Apache-2.0.
 
+<p align="center">
+  <a href="https://github.com/mertkayacs/tholos/graphs/contributors"><img src="https://contrib.rocks/image?repo=mertkayacs/tholos" alt="Avatars of the people who contributed to Tholos"></a>
+</p>
+
 ---
 
 ## Why Tholos
