@@ -2,6 +2,15 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, for example v0.2.0. Empty with dry_run uses the checked out ref.
+        type: string
+        default: ''
+      dry_run:
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -34,8 +43,10 @@ jobs:
       - run: uv sync --locked --no-dev
       - id: version
         env:
-          RELEASE_TAG: ${{ github.ref_name }}
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
         run: |
+          if [ "$DRY_RUN" = "true" ]; then RELEASE_TAG="v$(uv run --no-dev python -c 'import tholos; print(tholos.__version__)')"; fi
           uv run --no-dev python -c 'import os, tholos; assert os.environ["RELEASE_TAG"] == "v" + tholos.__version__, "Tag must match package version"'
           printf 'version=%s\n' "${RELEASE_TAG#v}" >> "$GITHUB_OUTPUT"
       - run: uv build
@@ -48,6 +59,7 @@ jobs:
 
   image:
     needs: build
+    if: (github.event_name == 'push' || !inputs.dry_run)
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -81,14 +93,19 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
-          RELEASE_TAG: ${{ github.ref_name }}
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
         # actions/checkout turns the annotated tag into a lightweight one, which would make the notes the commit subject
         run: |
           git fetch --force origin "refs/tags/${RELEASE_TAG}:refs/tags/${RELEASE_TAG}"
-          gh release create "$RELEASE_TAG" dist/* --verify-tag --notes-from-tag --title "$RELEASE_TAG"
+          # The release train creates the release first; then only the files are added.
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" dist/* --clobber
+          else
+            gh release create "$RELEASE_TAG" dist/* --verify-tag --notes-from-tag --title "$RELEASE_TAG"
+          fi
 
   pypi:
-    if: ${{ vars.PYPI_PUBLISH == 'true' }}
+    if: vars.PYPI_PUBLISH == 'true' && (github.event_name == 'push' || !inputs.dry_run)
     needs: [build, image]
     runs-on: ubuntu-latest
     environment: pypi
