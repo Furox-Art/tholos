@@ -15,6 +15,7 @@
 <p align="center">
   <a href="https://github.com/mertkayacs/tholos/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/mertkayacs/tholos?style=flat-square&logo=github&label=release&color=7F6436"></a>
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-3b82f6?style=flat-square"></a>
+  <a href="https://github.com/mertkayacs/tholos/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/mertkayacs/tholos/ci.yml?branch=main&style=flat-square&label=CI"></a>
   <img alt="Python 3.11 or newer" src="https://img.shields.io/badge/Python%203.11%2B-3776AB?style=flat-square&logo=python&logoColor=white">
   <a href="#tholos-2b-results"><img alt="Tholos-2B passes 137 of 160 Tholos-Bench tasks" src="https://img.shields.io/badge/Tholos--2B-137%2F160%20on%20Tholos--Bench-1E2A38?style=flat-square"></a>
   <a href="https://github.com/mertkayacs/tholos"><img alt="GitHub stars" src="https://img.shields.io/github/stars/mertkayacs/tholos?style=flat-square&logo=github&color=8A6D3B"></a>
@@ -284,10 +285,14 @@ The fine-tuning recipe and the Kaggle notebooks behind Tholos-2B are in [train/]
 
 Issues and pull requests are welcome. Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
+New here? Pick an issue labelled [good first issue](https://github.com/mertkayacs/tholos/labels/good%20first%20issue) or [help wanted](https://github.com/mertkayacs/tholos/labels/help%20wanted) and read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+
 If Tholos is useful to you, a ⭐ helps other people find it.
 
 ## License
 
 [Apache-2.0](LICENSE). The bundled Newsreader font is under the [SIL Open Font License 1.1](tholos/static/fonts/OFL.txt). Photos behind the screenshots are credited in [docs/assets/readme/CREDITS.md](docs/assets/readme/CREDITS.md). An [Eschatia Labs](https://eschatialabs.com/?utm_source=github&utm_medium=readme&utm_campaign=tholos-repo&utm_content=lab-link) project by [Mert Kaya](https://mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=tholos-repo&utm_content=author-link).
+
+**More from [Mert Kaya](https://mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=tholos-repo&utm_content=more-from) and [Eschatia Labs](https://eschatialabs.com/?utm_source=github&utm_medium=readme&utm_campaign=tholos-repo&utm_content=more-from):** [Deixis](https://github.com/EschatiaLabs/Deixis), [ReevesAgents](https://github.com/mertkayacs/reevesagents), [xdfdet](https://github.com/mertkayacs/xdfdet), [postkitty](https://github.com/mertkayacs/postkitty), [Ultra Mod](https://github.com/mertkayacs/ultramod), [JevAlt](https://github.com/mertkayacs/jevalt).
 
 [![views](https://hits.sh/github.com/mertkayacs/tholos.svg?view=today-total&style=flat-square&label=views&color=7F6436&labelColor=1E2A38)](https://tholos.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=tholos-repo&utm_content=views-badge)
