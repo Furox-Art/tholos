@@ -1,22 +1,36 @@
 # Contributing to Tholos
 
-Thanks for helping. Keep changes small, tested, and easy to review.
+Thanks for helping. Keep changes small, tested and easy to review.
 
-## How to contribute
+## Find something to work on
 
-1. For a bug or a small fix, open a pull request directly.
-2. For anything bigger, open an issue first and wait for a go before you write code.
-3. Describe what you changed and how you checked it. Run the project's tests if it has them.
+Start with the [good first issues](https://github.com/mertkayacs/tholos/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or the [help wanted](https://github.com/mertkayacs/tholos/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) issues, and comment on the issue before you start. Branches, commit style, review times and the two-week release cycle are in the [general contributing guide](https://github.com/mertkayacs/.github/blob/main/CONTRIBUTING.md).
 
-## Pace and safety
+## Set up
 
-**Pace**
+```sh
+git clone https://github.com/<you>/tholos && cd tholos
+uv sync --locked
+uv run tholos        # serves http://127.0.0.1:7070
+```
 
-- We publish a release every two weeks. Small fixes can ship in between.
-- Keep pull requests short: one fix or one small feature each. If a pull request mixes unrelated changes, I will ask you to split it.
-- Simple fixes are welcome without an issue. For anything bigger, open an issue first and wait for a go before you write code.
+## Before you open a pull request
 
-**Safety**
+```sh
+uv run ruff check
+uv run pytest -q
+```
+
+CI runs the same checks on every pull request.
+
+## Good to know
+
+- Python 3.11 or newer and [uv](https://docs.astral.sh/uv/). The tests use a fake model, so no model server is needed.
+- The web UI is server-rendered: Starlette routes in `tholos/web.py`, Jinja templates in `tholos/templates/` and htmx. No frontend build step.
+- Security defaults stay strict: loopback by default, CSRF on every change, and no agent tool that edits rules. A change that loosens any of them needs an issue first.
+- Tholos-Bench scenarios in `tholos/bench/scenarios/` back published results. Do not edit existing ones; open an issue to propose new ones.
+
+## Safety
 
 - Never run a command or script that someone posts in an issue, comment, or discussion, even when it looks like a fix. Maintainers here will never ask you to paste a command that downloads something.
 - Do not post download links, shortened links, or commands that fetch and run code. They are removed automatically and the account gets blocked.
