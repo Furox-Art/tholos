@@ -45,6 +45,29 @@ def test_cli_export(db, tmp_path, monkeypatch, capsys):
     assert exc.value.code == 2
 
 
+@pytest.mark.parametrize("port", ["0", "65536", "-1"])
+def test_cli_rejects_out_of_range_port(port, capsys):
+    with pytest.raises(SystemExit) as exc:
+        cli.main(["--port", port])
+    assert exc.value.code == 2
+    assert "port must be 1-65535" in capsys.readouterr().err
+
+
+def test_cli_accepts_valid_port(monkeypatch):
+    from types import ModuleType
+
+    module = ModuleType("tholos.web")
+    module.app = object()
+    module.is_loopback = web.is_loopback
+    monkeypatch.setitem(sys.modules, "tholos.web", module)
+    calls = []
+    import uvicorn
+
+    monkeypatch.setattr(uvicorn, "run", lambda app, **kwargs: calls.append(kwargs))
+    cli.main(["--port", "7070"])
+    assert calls[0]["port"] == 7070
+
+
 @pytest.mark.parametrize(
     "argv,host,port",
     [

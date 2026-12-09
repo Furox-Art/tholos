@@ -9,15 +9,22 @@ from tholos import workspace as w
 from tholos.db import connect, init, tx
 
 
+def _port(value: str) -> int:
+    port = int(value)
+    if not 1 <= port <= 65535:
+        raise argparse.ArgumentTypeError(f"port must be 1-65535, got {port}")
+    return port
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="tholos")
     parser.add_argument("--host", default=os.environ.get("THOLOS_HOST", "127.0.0.1"))
-    parser.add_argument("--port", type=int, default=7070)
+    parser.add_argument("--port", type=_port, default=7070)
     parser.add_argument("--home")
     commands = parser.add_subparsers(dest="command")
     serve = commands.add_parser("serve")
     serve.add_argument("--host", default=argparse.SUPPRESS)
-    serve.add_argument("--port", type=int, default=argparse.SUPPRESS)
+    serve.add_argument("--port", type=_port, default=argparse.SUPPRESS)
     serve.add_argument("--home", default=argparse.SUPPRESS)
     bench = commands.add_parser("bench")
     bench.add_argument("--base-url", required=True)
